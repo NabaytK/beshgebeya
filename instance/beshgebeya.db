@@ -1,0 +1,91 @@
+SQLite format 3+AEA  
+.v
+'/
+Nj	A23tablesale+AF8-itemsale+AF8-item
+CREATE TABLE sale+AF8-item (
+	id INTEGER NOT NULL, 
+	sale+AF8-id INTEGER NOT NULL, 
+	product+AF8-id INTEGER NOT NULL, 
+	quantity INTEGER NOT NULL, 
+	price FLOAT NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(sale+AF8-id) REFERENCES sale (id), 
+	FOREIGN KEY(product+AF8-id) REFERENCES product (id)
+)EmtablesalesaleCREATE TABLE sale (
+	id INTEGER NOT NULL, 
+	user+AF8-id INTEGER NOT NULL, 
+	branch+AF8-id INTEGER NOT NULL, 
+	total+AF8-amount FLOAT NOT NULL, 
+	payment+AF8-type VARCHAR(20) NOT NULL, 
+	sale+AF8-date DATETIME, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(user+AF8-id) REFERENCES user (id), 
+	FOREIGN KEY(branch+AF8-id) REFERENCES branch (id)
+)R
+stableinventoryinventoryCREATE TABLE inventory (
+	id INTEGER NOT NULL, 
+	product+AF8-id INTEGER NOT NULL, 
+	branch+AF8-id INTEGER NOT NULL, 
+	quantity+AF8-on+AF8-hand INTEGER NOT NULL, 
+	threshold+AF8-min INTEGER, 
+	expiry+AF8-date DATETIME, 
+	entry+AF8-date DATETIME, 
+	batch+AF8-number VARCHAR(50), 
+	status VARCHAR(20), 
+	last+AF8-updated DATETIME, 
+	created+AF8-at DATETIME, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(product+AF8-id) REFERENCES product (id), 
+	FOREIGN KEY(branch+AF8-id) REFERENCES branch (id)
+)g1tableuseruserCREATE TABLE user (
+	id INTEGER NOT NULL, 
+	username VARCHAR(80) NOT NULL, 
+	email VARCHAR(120) NOT NULL, 
+	password+AF8-hash VARCHAR(200) NOT NULL, 
+	name VARCHAR(100), 
+	is+AF8-admin BOOLEAN, 
+	branch+AF8-id INTEGER, 
+	created+AF8-at DATETIME, 
+	PRIMARY KEY (id), 
+	UNIQUE (username), 
+	UNIQUE (email), 
+	FOREIGN KEY(branch+AF8-id) REFERENCES branch (id)
+)'	+ADs-indexsqlite+AF8-autoindex+AF8-user+AF8-2user
+'+ADs-indexsqlite+AF8-autoindex+AF8-user+AF8-1user	tablealertalertCREATE TABLE alert (
+	id INTEGER NOT NULL, 
+	type VARCHAR(20) NOT NULL, 
+	message TEXT NOT NULL, 
+	product+AF8-id INTEGER, 
+	branch+AF8-id INTEGER, 
+	quantity INTEGER, 
+	days+AF8-until+AF8-expiry INTEGER, 
+	is+AF8-read BOOLEAN, 
+	created+AF8-at DATETIME, 
+	PRIMARY KEY (id)
+)j7indexix+AF8-product+AF8-local+AF8-codeproductCREATE UNIQUE INDEX ix+AF8-product+AF8-local+AF8-code ON product (local+AF8-code)a1indexix+AF8-product+AF8-barcodeproductCREATE UNIQUE INDEX ix+AF8-product+AF8-barcode ON product (barcode)'+ACU-tableproductproductCREATE TABLE product (
+	id INTEGER NOT NULL, 
+	name VARCHAR(100) NOT NULL, 
+	local+AF8-name VARCHAR(100), 
+	description TEXT, 
+	barcode VARCHAR(50), 
+	local+AF8-code VARCHAR(50), 
+	sku VARCHAR(50) , 
+	category VARCHAR(50) NOT NULL, 
+	brand VARCHAR(100), 
+	supplier VARCHAR(100), 
+	created+AF8-at DATETIME, 
+	PRIMARY KEY (id), 
+	UNIQUE (sku)
+)-Aindexsqlite+AF8-autoindex+AF8-product+AF8-1productNwtablebranchbranchCREATE TABLE branch (
+	id INTEGER NOT NULL, 
+	name VARCHAR(100) NOT NULL, 
+	location VARCHAR(200) NOT NULL, 
+	phone VARCHAR(20) NOT NULL, 
+	created+AF8-at DATETIME, 
+	PRIMARY KEY (id)
+)
+C+ACMAIw'AMain BranchAddis Ababa2519112345672026-02-01 21:25:32.711670
+
+
+
+
